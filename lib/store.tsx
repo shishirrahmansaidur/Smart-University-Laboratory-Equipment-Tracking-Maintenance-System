@@ -66,6 +66,11 @@ function useStoreValue() {
     const key = K.data + u.universityId;
     let d = read<Data>(localStorage, key);
     if (!d?.equipment) d = createSeed(u);
+    else {
+      // A lab added after these records were saved still gets its starting equipment.
+      const labs = new Set(d.equipment.map((e) => e.labId));
+      d.equipment.push(...createSeed(u).equipment.filter((e) => !labs.has(e.labId)));
+    }
     if (!d.people.some((p) => p.idNo === u.idNo)) d.people.push({ ...u, passHash: undefined });
     write(localStorage, key, d); dataRef.current = d; setData(d);
   }, []);

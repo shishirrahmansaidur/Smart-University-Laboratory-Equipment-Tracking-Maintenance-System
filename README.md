@@ -89,7 +89,7 @@ The available number is always calculated, never typed in by hand:
 
 - **172 universities** from the University Grants Commission register
 - **109 departments**, each opening on a suitable lab
-- **9 labs:** CSE, EEE, Pharmacy, Robotics, Chemistry, Civil, Life Sciences, Textile and Media
+- **10 labs:** CSE, EEE, Pharmacy, Mechanical, Robotics, Chemistry, Civil, Life Sciences, Textile and Media
 - Can't find yours? Type the name in. Each university keeps separate records.
 
 ## Try it in two minutes

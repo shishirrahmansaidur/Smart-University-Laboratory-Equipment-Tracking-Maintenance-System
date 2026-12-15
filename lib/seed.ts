@@ -45,6 +45,10 @@ const rows: Row[] = [
   ["MED-110", "Mirrorless Camera & Tripod Kit", "Camera kit", "camera", 8, 3, 0, "4K video, 24–70 mm lens"],
   ["MED-205", "Portable Laser Projector", "Projector", "projector", 6, 2, 0, "4,000 lumens, Full HD"],
   ["MED-118", "Studio Condenser Microphone", "Microphone", "mic", 10, 2, 0, "Cardioid, USB and XLR"],
+  ["MEC-101", "Precision Centre Lathe", "Centre lathe", "lathe", 3, 0, 0, "330 mm swing, 750 mm between centres"],
+  ["MEC-204", "Bench Drill Press", "Drill press", "drill", 4, 0, 1, "16 mm chuck, 12 speeds, 550 W"],
+  ["MEC-310", "Four-Stroke Engine Test Rig", "Engine test rig", "engine", 2, 0, 0, "Single cylinder with dynamometer and data display"],
+  ["MEC-118", "Digital Vernier Caliper (150mm)", "Digital caliper", "caliper", 25, 5, 0, "0–150 mm, 0.01 mm resolution"],
 ];
 /** Drawings that can be picked when registering new equipment. */
 export const KINDS: [string, string][] = [...new Map(rows.map((r) => [r[3], r[2]] as [string, string])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
@@ -61,6 +65,7 @@ const faults: Record<string, [string, Severity]> = {
   "BIO-101": ["Fine focus knob slips on one unit", "Low"],
   "BIO-115": ["Door gasket needs replacing", "High"],
   "TEX-101": ["Needle bar is out of alignment", "Medium"],
+  "MEC-204": ["Drive belt slips under load", "Medium"],
   "MED-101": ["Display flickers after start-up", "Low"],
 };
 

@@ -1,5 +1,5 @@
 export type Role = "admin" | "staff" | "technician" | "faculty" | "student";
-export type LabId = "CSE" | "EEE" | "PHM" | "ROB" | "CHE" | "CIV" | "BIO" | "TEX" | "MED";
+export type LabId = "CSE" | "EEE" | "PHM" | "MEC" | "ROB" | "CHE" | "CIV" | "BIO" | "TEX" | "MED";
 
 export interface Workspace { universityId: string; universityName: string; departmentId: string; departmentName: string }
 export interface User extends Workspace {
