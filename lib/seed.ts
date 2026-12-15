@@ -49,6 +49,18 @@ const rows: Row[] = [
   ["MEC-204", "Bench Drill Press", "Drill press", "drill", 4, 0, 1, "16 mm chuck, 12 speeds, 550 W"],
   ["MEC-310", "Four-Stroke Engine Test Rig", "Engine test rig", "engine", 2, 0, 0, "Single cylinder with dynamometer and data display"],
   ["MEC-118", "Digital Vernier Caliper (150mm)", "Digital caliper", "caliper", 25, 5, 0, "0–150 mm, 0.01 mm resolution"],
+  ["PHY-101", "Laser Optics Bench", "Optics bench", "optics", 8, 2, 0, "1 m rail, 650 nm laser, lenses and slits"],
+  ["PHY-205", "Van de Graaff Generator", "Van de Graaff", "vdg", 3, 0, 1, "Up to 200 kV, with discharge sphere"],
+  ["PHY-310", "Simple Pendulum Apparatus", "Pendulum set", "pendulum", 12, 2, 0, "Digital timer, angle scale, brass bob"],
+  ["PHY-118", "Geiger-Müller Counter", "Geiger counter", "geiger", 6, 1, 0, "Alpha, beta and gamma, 0.01 µSv/h"],
+  ["BOT-101", "Plant Growth Chamber", "Growth chamber", "growth", 3, 0, 1, "10–40 °C, humidity and LED light control"],
+  ["BOT-204", "Stereo Dissecting Microscope", "Stereo microscope", "stereo", 16, 4, 0, "7×–45× zoom, LED top and base light"],
+  ["BOT-310", "Portable Photosynthesis Meter", "Photosynthesis meter", "photosyn", 2, 1, 0, "CO₂ and water vapour, clip-on leaf chamber"],
+  ["BOT-118", "Herbarium Plant Press", "Plant press", "press", 20, 5, 0, "30 × 45 cm boards, blotters and straps"],
+  ["ZOO-101", "Live Specimen Aquarium", "Aquarium", "aquarium", 5, 0, 0, "120 L, filter, heater and LED hood"],
+  ["ZOO-204", "Preserved Specimen Jar Set", "Specimen jars", "jars", 18, 3, 0, "Fish, amphibian and reptile specimens"],
+  ["ZOO-310", "Insect Display Case", "Insect case", "insects", 9, 2, 0, "Six labelled orders, glass lid"],
+  ["ZOO-118", "Dissection Instrument Kit", "Dissection kit", "dissect", 30, 6, 0, "14 stainless steel tools with tray"],
 ];
 /** Drawings that can be picked when registering new equipment. */
 export const KINDS: [string, string][] = [...new Map(rows.map((r) => [r[3], r[2]] as [string, string])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
@@ -66,6 +78,8 @@ const faults: Record<string, [string, Severity]> = {
   "BIO-115": ["Door gasket needs replacing", "High"],
   "TEX-101": ["Needle bar is out of alignment", "Medium"],
   "MEC-204": ["Drive belt slips under load", "Medium"],
+  "PHY-205": ["Belt slips and the dome does not charge", "Medium"],
+  "BOT-101": ["Humidity reading is stuck at 60%", "Medium"],
   "MED-101": ["Display flickers after start-up", "Low"],
 };
 

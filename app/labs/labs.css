@@ -34,3 +34,8 @@
   .cta { position: fixed; left: 18px; right: 18px; bottom: 16px; justify-content: center; }
 }
 @media (max-width: 480px) { .who { display: none; } .rail-card { gap: 8px; } .rail-thumb { width: 46px; height: 46px; } }
+
+/* Thirteen labs fit one row on a laptop once the repeated word is dropped. */
+.pills button { white-space: pre; }
+@media (max-width: 1560px) { .tab-lab { display: none; } }
+@media (max-width: 1240px) { .pills { gap: 2px; } .pills button { padding-inline: 11px; } }

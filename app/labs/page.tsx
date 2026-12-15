@@ -69,7 +69,7 @@ function Explorer() {
         </nav>
       </header>
       <div className="pills" ref={pills} role="group" aria-label="Labs" hidden={spot}>
-        {LABS.map((l, i) => <button type="button" key={l.id} aria-pressed={i === active} onClick={() => focus(i)}>{l.tab}</button>)}
+        {LABS.map((l, i) => <button type="button" key={l.id} aria-pressed={i === active} onClick={() => focus(i)}>{l.tab.replace(" Lab", "")}<span className="tab-lab"> Lab</span></button>)}
       </div>
 
       <div className="stage" onPointerDown={down} onPointerUp={up} onPointerCancel={() => { drag.current = null; }}>
