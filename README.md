@@ -15,6 +15,8 @@ Know what every lab owns, who has it, and what needs repair.
 
 No sign-up needed. Choose a demo role under the sign-in card.
 
+[Download the presentation (PPTX)](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Presentation.pptx) &nbsp;·&nbsp; [Download the report (PDF)](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Report.pdf)
+
 <img src="docs/screenshots/labs.png" alt="The lab explorer showing a lab bench with its equipment" width="900">
 
 </div>
@@ -103,6 +105,14 @@ The available number is always calculated, never typed in by hand:
 
 **Restore sample data** in the side menu puts everything back.
 
+## Presentation and report
+
+| Presentation | Project report |
+|:---:|:---:|
+| <a href="https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Presentation.pptx"><img src="docs/screenshots/presentation.png" alt="Cover slide of the presentation"></a> | <a href="https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Report.pdf"><img src="docs/screenshots/report.png" alt="Three pages of the project report"></a> |
+| 21 slides with speaker notes | 23 pages: use case, normalization, data dictionary, ER and HIPO diagrams |
+| **[Download PPTX](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Presentation.pptx)** (7 MB) | **[Download PDF](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Report.pdf)** (2 MB) |
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22 or newer.
@@ -126,6 +136,7 @@ app/
   dashboard/        Overview, availability, equipment, issue & return,
                     damage reports, maintenance and people
 components/         Equipment drawings, drawer, dialogs and shared parts
+docs/               Presentation, project report and screenshots
 lib/
   store.tsx         Every action and rule
   roles.ts          What each role can open and do
