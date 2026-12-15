@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { savedWorkspace, useStore } from "@/lib/store";
 import { ROLE_ORDER, ROLES, type OpenRole } from "@/lib/roles";
-import { Field, PickField, Picker } from "@/components/ui";
+import { Field, PickField, Picker, ThemeButton } from "@/components/ui";
 import { Password } from "@/components/Password";
 import { Segments } from "@/components/EquipmentDrawer";
 import "./auth.css";
@@ -30,6 +30,7 @@ export default function AuthPage() {
 
   return (
     <main className="auth-page">
+      <ThemeButton className="auth-theme" label size={15} />
       <div className="auth" data-mode={mode}>
         <div className="auth-tabs" role="group" aria-label="Choose a form">
           <button type="button" aria-pressed={mode === "in"} onClick={() => go("in")}>Sign in</button>

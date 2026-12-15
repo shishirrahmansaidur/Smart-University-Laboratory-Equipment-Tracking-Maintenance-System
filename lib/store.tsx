@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Condition, Data, Equipment, Job, LabId, Role, Severity, User, Workspace } from "./types";
-import { createSeed, DEMO_PEOPLE, iso } from "./seed";
+import { ADDED_IDS, byLab, createSeed, DEMO_PEOPLE, iso } from "./seed";
 import { LABS } from "./labs";
 import { DEFAULT_DEPARTMENT } from "./departments";
 import { DEFAULT_UNIVERSITY, UNIVERSITIES } from "./universities";
@@ -90,9 +90,11 @@ function useStoreValue() {
       // A lab added after these records were saved still gets its starting equipment.
       // Labs already set up are remembered, so deleted equipment doesn't come back.
       const labs = new Set(d.labs ?? d.equipment.map((e) => e.labId));
-      d.equipment.push(...createSeed(u).equipment.filter((e) => !labs.has(e.labId)));
+      const have = new Set(d.equipment.map((e) => e.id)), old = (d.kit ?? 1) < 2;
+      const fresh = createSeed(u).equipment.filter((e) => !have.has(e.id) && (!labs.has(e.labId) || (old && ADDED_IDS.has(e.id))));
+      if (fresh.length) d.equipment = [...d.equipment, ...fresh].sort(byLab);
     }
-    d.labs = LABS.map((l) => l.id);
+    d.labs = LABS.map((l) => l.id); d.kit = 2;
     const mine = d.people.find((p) => p.idNo === u.idNo);
     if (!mine) d.people.push({ ...u, passHash: undefined });
     else Object.assign(mine, { name: u.name, email: u.email });

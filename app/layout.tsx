@@ -14,10 +14,13 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#0b1914" };
 
+/** Runs before the first paint, so the saved choice (or the device setting) never flashes the wrong colours. */
+const THEME = `try{var t=localStorage.getItem("unilab:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body><InstrumentDefs /><StoreProvider>{children}<Toasts /></StoreProvider></body>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <body><script dangerouslySetInnerHTML={{ __html: THEME }} /><InstrumentDefs /><StoreProvider>{children}<Toasts /></StoreProvider></body>
     </html>
   );
 }

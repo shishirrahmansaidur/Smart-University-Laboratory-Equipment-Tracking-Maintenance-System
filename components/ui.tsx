@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Check, CircleAlert, CircleCheck, Plus, Search, X } from "lucide-react";
+import { Check, CircleAlert, CircleCheck, Moon, Plus, Search, Sun, X } from "lucide-react";
 import { useStore, type Health, type Stats } from "@/lib/store";
 import { UNIVERSITIES } from "@/lib/universities";
 import { DEPARTMENTS } from "@/lib/departments";
@@ -19,6 +19,21 @@ export function Modal({ title, onClose, children, side = false, wide = false }: 
         {children}
       </div>
     </dialog>
+  );
+}
+
+/** Switches between light and dark mode and remembers the choice on this device. */
+export function ThemeButton({ className = "", label = false, size = 17 }: { className?: string; label?: boolean; size?: number }) {
+  const flip = () => {
+    const root = document.documentElement, next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("unilab:theme", next); } catch { /* Private mode: the choice lasts until the page closes. */ }
+  };
+  return (
+    <button type="button" className={`theme-btn ${className}`} onClick={flip} title="Switch light or dark mode">
+      <span className="on-light"><Moon size={size} aria-hidden /><span className={label ? "" : "sr-only"}>Dark mode</span></span>
+      <span className="on-dark"><Sun size={size} aria-hidden /><span className={label ? "" : "sr-only"}>Light mode</span></span>
+    </button>
   );
 }
 

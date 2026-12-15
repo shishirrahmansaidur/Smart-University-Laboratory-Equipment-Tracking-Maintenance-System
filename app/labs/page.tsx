@@ -6,7 +6,7 @@ import { labTotals, statsFor, useStore } from "@/lib/store";
 import { LABS } from "@/lib/labs";
 import { homeLab } from "@/lib/departments";
 import { canBorrow, canManage, ROLES } from "@/lib/roles";
-import { HealthBadge, RequireUser, WorkspaceDialog } from "@/components/ui";
+import { HealthBadge, RequireUser, ThemeButton, WorkspaceDialog } from "@/components/ui";
 import { hotspot, Station, Thumb } from "@/components/Station";
 import { EquipmentDrawer, type DrawerTab } from "@/components/EquipmentDrawer";
 import "./labs.css";
@@ -26,7 +26,8 @@ function Explorer() {
   const [spot, setSpot] = useState(false), [hot, setHot] = useState<string | null>(null), [flash, setFlash] = useState(false);
   const [drawer, setDrawer] = useState<{ id: string; tab: DrawerTab } | null>(null), [place, setPlace] = useState(false);
   const drag = useRef<{ x: number; moved: boolean } | null>(null), pills = useRef<HTMLDivElement>(null);
-  const lab = LABS[active], items = data!.equipment.filter((e) => e.labId === lab.id && !e.retired);
+  const lab = LABS[active], order = (id: string) => (lab.slots.findIndex((s) => s.equipmentId === id) + 99) % 99;
+  const items = data!.equipment.filter((e) => e.labId === lab.id && !e.retired).sort((a, b) => order(a.id) - order(b.id));
   const borrows = canBorrow(user!.role);
 
   const focus = useCallback((i: number) => { setActive(((i % N) + N) % N); setHot(null); }, []);
@@ -65,6 +66,7 @@ function Explorer() {
         <nav className="labs-nav" aria-label="Account">
           <button type="button" className="who" onClick={() => setPlace(true)} title="Change university or department"><strong>{user!.departmentName}, {ROLES[user!.role].label}</strong><span>{user!.universityName}</span></button>
           {canManage(user!.role) && <Link href="/dashboard/equipment?new=1" className="nav-link only-wide">Register equipment</Link>}
+          <ThemeButton className="nav-link" />
           <Link href="/dashboard" className="nav-link"><LayoutGrid size={15} />Dashboard</Link>
         </nav>
       </header>

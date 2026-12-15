@@ -1,5 +1,5 @@
 import type { Condition, Damage, Data, Equipment, Job, LabId, Loan, Role, Severity, User, Workspace } from "./types";
-import { labOf } from "./labs";
+import { LABS, labOf } from "./labs";
 
 export const iso = (offset = 0) => {
   const d = new Date(); d.setDate(d.getDate() + offset);
@@ -62,6 +62,42 @@ const rows: Row[] = [
   ["ZOO-310", "Insect Display Case", "Insect case", "insects", 9, 2, 0, "Six labelled orders, glass lid"],
   ["ZOO-118", "Dissection Instrument Kit", "Dissection kit", "dissect", 30, 6, 0, "14 stainless steel tools with tray"],
 ];
+/** Second set of sample equipment. It comes last so the first set keeps its loan and report numbers. */
+const added: Row[] = [
+  ["CSE-101", "Desktop Computer (Core i7)", "Desktop computer", "desktop", 40, 6, 1, "Core i7, 16 GB RAM, 512 GB SSD, 24-inch display"],
+  ["CSE-115", "Developer Laptop (15-inch)", "Laptop", "laptop", 20, 5, 0, "Ryzen 7, 16 GB RAM, Windows and Linux"],
+  ["CSE-204", "ESP32 IoT Development Kit", "ESP32 kit", "esp32", 35, 8, 0, "ESP32 board, Wi-Fi, Bluetooth, breadboard, jumper wires"],
+  ["CSE-207", "Arduino Uno Starter Kit", "Arduino kit", "arduino", 30, 5, 0, "Uno board, USB cable, LEDs, resistors, breadboard"],
+  ["CSE-210", "IoT Sensor Module Kit", "Sensor kit", "sensors", 25, 4, 0, "Ultrasonic, temperature, motion, gas and OLED modules"],
+  ["CSE-121", "Dual-Band Wi-Fi Router", "Wi-Fi router", "router", 10, 2, 0, "Wi-Fi 6, 4 gigabit LAN ports"],
+  ["EEE-126", "Temperature-Controlled Soldering Station", "Soldering station", "solder", 18, 3, 0, "200–480 °C, 60 W, iron stand and sponge"],
+  ["EEE-310", "Three-Phase Induction Motor Trainer", "Motor trainer", "motor", 4, 1, 0, "415 V, 1 hp, 1440 rpm, meter panel"],
+  ["PHM-122", "Digital Tablet Hardness Tester", "Hardness tester", "hardness", 5, 1, 0, "0–500 N, 0.1 N resolution"],
+  ["PHM-315", "Tablet Dissolution Test Apparatus", "Dissolution tester", "dissolution", 3, 0, 0, "Six vessels, 20–200 rpm, 37 °C bath"],
+  ["MEC-121", "Micrometer Screw Gauge", "Micrometer", "micrometer", 20, 4, 0, "0–25 mm, 0.01 mm least count"],
+  ["MEC-215", "Inverter Arc Welding Machine", "Arc welder", "welder", 6, 1, 1, "20–200 A, electrode holder and earth clamp"],
+  ["ROB-218", "Quadcopter Drone Kit", "Drone kit", "drone", 6, 2, 0, "GPS, 4K camera, programmable flight controller"],
+  ["ROB-110", "Servo & Motor Driver Kit", "Servo kit", "servo", 22, 5, 0, "Servos, DC motors and L298N driver boards"],
+  ["CHE-125", "Laboratory Glassware Set", "Glassware set", "glass", 30, 6, 0, "Beaker, conical flask, measuring cylinder, volumetric flask"],
+  ["CHE-210", "Electric Heating Mantle", "Heating mantle", "mantle", 8, 1, 0, "500 mL flask, up to 450 °C"],
+  ["PHY-122", "Tuning Fork Set", "Tuning forks", "forks", 10, 2, 0, "256, 320, 384 and 512 Hz with rubber hammer"],
+  ["PHY-126", "Decade Resistance Box", "Resistance box", "resist", 14, 3, 0, "1 Ω to 10 kΩ, four dials"],
+  ["CIV-112", "Concrete Slump Test Set", "Slump cone set", "slump", 10, 2, 0, "300 mm cone, tamping rod, base plate and scale"],
+  ["CIV-125", "Vicat Needle Apparatus", "Vicat apparatus", "vicat", 8, 1, 0, "Cement consistency and setting time, 300 g plunger"],
+  ["BIO-212", "Gel Electrophoresis System", "Gel system", "gel", 6, 1, 0, "10–300 V supply, horizontal tank, casting tray"],
+  ["BIO-320", "Laminar Airflow Cabinet", "Laminar cabinet", "laminar", 2, 0, 0, "HEPA filter, UV lamp, 0.45 m/s airflow"],
+  ["BOT-122", "Soil pH & Moisture Meter", "Soil meter", "soil", 12, 2, 0, "pH 3.5–9, moisture 0–100%"],
+  ["BOT-315", "Hydroponic Grow Rack", "Grow rack", "hydro", 2, 0, 0, "Two tiers, LED grow light, nutrient pump"],
+  ["ZOO-212", "Vertebrate Skull Model Set", "Skull models", "skulls", 8, 1, 0, "Mammal and bird skulls on stands"],
+  ["ZOO-126", "Field Binoculars (10×42)", "Binoculars", "binoculars", 15, 4, 0, "10× zoom, 42 mm lens, waterproof"],
+  ["TEX-122", "GSM Round Cutter", "GSM cutter", "gsm", 8, 1, 0, "100 cm² sample, cutting pad"],
+  ["TEX-310", "Fabric Tensile Strength Tester", "Tensile tester", "tensile", 2, 0, 1, "Up to 5 kN, strip and grab tests"],
+  ["MED-122", "Pen Display Drawing Tablet", "Drawing tablet", "pentablet", 12, 3, 0, "16-inch screen, pressure-sensitive pen"],
+  ["MED-130", "Language Lab Headset", "Headset", "headset", 30, 4, 0, "Noise-cancelling microphone, USB"],
+];
+/** Equipment that records saved before the second set still need. */
+export const ADDED_IDS = new Set(added.map((r) => r[0]));
+rows.push(...added);
 /** Drawings that can be picked when registering new equipment. */
 export const KINDS: [string, string][] = [...new Map(rows.map((r) => [r[3], r[2]] as [string, string])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
 
@@ -80,6 +116,9 @@ const faults: Record<string, [string, Severity]> = {
   "MEC-204": ["Drive belt slips under load", "Medium"],
   "PHY-205": ["Belt slips and the dome does not charge", "Medium"],
   "BOT-101": ["Humidity reading is stuck at 60%", "Medium"],
+  "CSE-101": ["Computer restarts by itself during lab work", "Medium"],
+  "MEC-215": ["Earth clamp cable is loose", "Medium"],
+  "TEX-310": ["Upper jaw does not grip the fabric", "High"],
   "MED-101": ["Display flickers after start-up", "Low"],
 };
 
@@ -90,6 +129,9 @@ export const DEMO_PEOPLE: Record<Exclude<Role, "super">, { name: string; idNo: s
   faculty: { name: "Tanvir Ahmed Fahim", idNo: "FAC-022", email: "faculty@demo.unilab" },
   student: { name: "Nusrat Jahan", idNo: "STU-1001", email: "student@demo.unilab" },
 };
+
+/** Keeps the register in lab order. */
+export const byLab = (a: Equipment, b: Equipment) => LABS.findIndex((l) => l.id === a.labId) - LABS.findIndex((l) => l.id === b.labId);
 
 /** Builds one university's starting records. Availability is never stored: it follows from loans, damage and jobs. */
 export function createSeed(ws: Workspace): Data {
@@ -153,5 +195,5 @@ export function createSeed(ws: Workspace): Data {
     { who: staff, text: "issued 1 × Hotplate stirrer", equipmentId: "CHE-140", at: now - 6 * H },
     { who: names[6], text: "reported damage on Centrifuge", equipmentId: "PHM-210", at: now - 26 * H },
   ].map((a, i) => ({ ...a, id: `A${i}` }));
-  return { equipment, loans, damage, jobs, activity, people, seq: n };
+  return { equipment: equipment.sort(byLab), loans, damage, jobs, activity, people, seq: n, kit: 2 };
 }

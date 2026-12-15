@@ -28,4 +28,4 @@ export interface Job {
   requestedBy: string; requestedOn: string; status: JobStatus; assignee?: string; damageId?: string; completedOn?: string; resolution?: string;
 }
 export interface Activity { id: string; at: number; who: string; text: string; equipmentId?: string }
-export interface Data { equipment: Equipment[]; loans: Loan[]; damage: Damage[]; jobs: Job[]; activity: Activity[]; people: User[]; seq: number; labs?: LabId[] }
+export interface Data { equipment: Equipment[]; loans: Loan[]; damage: Damage[]; jobs: Job[]; activity: Activity[]; people: User[]; seq: number; labs?: LabId[]; kit?: number }

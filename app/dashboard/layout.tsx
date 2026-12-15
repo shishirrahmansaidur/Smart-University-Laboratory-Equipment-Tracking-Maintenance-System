@@ -6,7 +6,7 @@ import { ArrowLeftRight, Boxes, Building2, ChevronsUpDown, CircleGauge, FlaskCon
 import { useStore } from "@/lib/store";
 import { canManage, isAdmin, PAGES, ROLES, type PageId } from "@/lib/roles";
 import { UNIVERSITIES } from "@/lib/universities";
-import { Modal, RequireUser, WorkspaceDialog } from "@/components/ui";
+import { Modal, RequireUser, ThemeButton, WorkspaceDialog } from "@/components/ui";
 import "./dash.css";
 
 const ICONS: Record<PageId, typeof Boxes> = { overview: CircleGauge, availability: SearchCheck, equipment: Boxes, issues: ArrowLeftRight, damage: TriangleAlert, maintenance: Wrench, people: Users, platform: Building2 };
@@ -24,7 +24,7 @@ function Shell({ children }: { children: ReactNode }) {
   const short = UNIVERSITIES.find((u) => u.id === user!.universityId)?.short ?? user!.universityName.split(/\s+/).map((w) => w[0]).join("").slice(0, 4).toUpperCase();
   return (
     <div className="dash">
-      <header className="dash-bar"><Link href="/dashboard" className="brand">UniLab Tracker</Link><button type="button" className="icon-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button></header>
+      <header className="dash-bar"><Link href="/dashboard" className="brand">UniLab Tracker</Link><div className="bar-tools"><ThemeButton className="icon-btn" size={19} /><button type="button" className="icon-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button></div></header>
       <aside className={`side ${open ? "open" : ""}`}>
         <Link href="/dashboard" className="brand">UniLab Tracker</Link>
         <button type="button" className="place" onClick={() => setPlace(true)}><span className="place-badge">{short}</span><span className="place-text"><strong>{user!.universityName}</strong><span>{user!.departmentName}</span></span><ChevronsUpDown size={15} /></button>
@@ -33,6 +33,7 @@ function Shell({ children }: { children: ReactNode }) {
           {role.pages.map((p) => { const Icon = ICONS[p]; return <Link key={p} href={PAGES[p].href} className="side-link" aria-current={p === page ? "page" : undefined}><Icon size={18} />{PAGES[p].label}{!!counts[p] && <b aria-label={`${counts[p]} waiting`}>{counts[p]}</b>}</Link>; })}
         </nav>
         <div className="side-foot">
+          <ThemeButton className="side-link" label size={16} />
           {isAdmin(user!.role) && <button type="button" className="side-link" onClick={() => setReset(true)}><RotateCcw size={16} />Restore sample data</button>}
           <div className="me"><div><strong>{user!.name}</strong><span>{role.label}, {user!.idNo}</span></div><button type="button" className="icon-btn" aria-label="Sign out" title="Sign out" onClick={signOut}><LogOut size={17} /></button></div>
         </div>
