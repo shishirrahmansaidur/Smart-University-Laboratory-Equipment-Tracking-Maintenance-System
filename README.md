@@ -11,7 +11,7 @@ Know what every lab owns, who has it, and what needs repair.
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-0d2f23?logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-b87d4b)
 
-### Live website: coming soon
+### [Open the live website](https://unilab-tracker.netlify.app)
 
 No sign-up needed. Choose a demo role under the sign-in card.
 
@@ -39,7 +39,7 @@ UniLab Tracker puts all of that in one place. When something is borrowed, return
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Register equipment] --> B[Available]
     B --> C[Requested]
     C -->|Approved| D[On loan]
@@ -94,7 +94,7 @@ The available number is always calculated, never typed in by hand:
 
 ## Try it in two minutes
 
-1. Open the website and choose **Lab Admin**.
+1. Open the [live website](https://unilab-tracker.netlify.app) and choose **Lab Admin**.
 2. Select **Explore labs**, open a lab and click a pin on any item.
 3. Issue the item and watch the available number drop.
 4. Go to **Issue & return**, receive it back and mark it **Damaged**.
