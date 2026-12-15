@@ -57,6 +57,21 @@ The available number is always calculated, never typed in by hand:
 
 > **Available = total units − units on loan − units out of service**
 
+## What is in the labs
+
+13 illustrated labs hold 82 kinds of sample equipment. A few examples:
+
+| Lab | Equipment |
+|---|---|
+| **CSE** | Desktop computers, laptops, ESP32, Arduino, Raspberry Pi, sensor kits, Wi-Fi routers, switch racks, FPGA boards |
+| **EEE** | Oscilloscopes, power supplies, multimeters, soldering stations, motor trainers |
+| **Mechanical and Robotics** | Lathe, drill press, welder, robot arm, 3D printer, drones |
+| **Physics and Chemistry** | Optics bench, tuning forks, resistance boxes, glassware, rotary evaporator |
+| **Life Sciences, Botany and Zoology** | Microscopes, PCR cycler, gel system, grow rack, skull models, binoculars |
+| **Pharmacy, Civil, Textile and Media** | Dissolution tester, slump cone set, tensile tester, cameras, drawing tablets |
+
+Every page has a **light and dark mode**. The first visit follows your device, and the site remembers your choice.
+
 ## Screenshots
 
 | Admin dashboard | Equipment register |
@@ -66,6 +81,8 @@ The available number is always calculated, never typed in by hand:
 | <img src="docs/screenshots/issue-return.png" alt="Issue and return page"> | <img src="docs/screenshots/maintenance.png" alt="Maintenance board"> |
 | **Lab spotlight** | **Sign in** |
 | <img src="docs/screenshots/spotlight.png" alt="One lab with clickable equipment pins"> | <img src="docs/screenshots/sign-in.png" alt="Sign-in page"> |
+| **Labs in dark mode** | **Dashboard in dark mode** |
+| <img src="docs/screenshots/labs-dark.png" alt="Lab explorer in dark mode"> | <img src="docs/screenshots/overview-dark.png" alt="Admin dashboard in dark mode"> |
 
 <div align="center">
 
