@@ -75,15 +75,16 @@ The available number is always calculated, never typed in by hand:
 
 ## Who can do what
 
-| | Student | Faculty | Lab Staff | Technician | Lab Admin |
-|---|:---:|:---:|:---:|:---:|:---:|
-| See availability | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Borrow equipment | ✅ | ✅ | ✅ | | ✅ |
-| Report damage | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Request maintenance | | ✅ | ✅ | ✅ | ✅ |
-| Carry out repairs | | | ✅ | ✅ | ✅ |
-| Register and issue equipment | | | ✅ | | ✅ |
-| Manage people | | | | | ✅ |
+| | Student | Faculty | Lab Staff | Technician | Lab Admin | Super Admin |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| See availability | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Borrow equipment | ✅ | ✅ | ✅ | | ✅ | ✅ |
+| Report damage | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Request maintenance | | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Carry out repairs | | | ✅ | ✅ | ✅ | ✅ |
+| Register and issue equipment | | | ✅ | | ✅ | ✅ |
+| Manage people | | | | | ✅ | ✅ |
+| Change roles, delete records, manage every university | | | | | | ✅ |
 
 ## Made for every university in Bangladesh
 

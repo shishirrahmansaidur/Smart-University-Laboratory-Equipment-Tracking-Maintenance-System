@@ -1,11 +1,10 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff } from "lucide-react";
 import { savedWorkspace, useStore } from "@/lib/store";
-import { ROLE_ORDER, ROLES } from "@/lib/roles";
-import type { Role } from "@/lib/types";
+import { ROLE_ORDER, ROLES, type OpenRole } from "@/lib/roles";
 import { Field, PickField, Picker } from "@/components/ui";
+import { Password } from "@/components/Password";
 import { Segments } from "@/components/EquipmentDrawer";
 import "./auth.css";
 
@@ -59,12 +58,6 @@ export default function AuthPage() {
   );
 }
 
-function Password({ name, label, error, hint, autoComplete }: { name: string; label: string; error?: string; hint?: string; autoComplete: string }) {
-  const [show, setShow] = useState(false);
-  return <div className="pw"><Field label={label} error={error} hint={hint}><input className="input" name={name} type={show ? "text" : "password"} autoComplete={autoComplete} aria-invalid={!!error} /></Field>
-    <button type="button" className="pw-eye" aria-label={show ? "Hide password" : "Show password"} aria-pressed={show} onClick={() => setShow(!show)}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>;
-}
-
 function SignIn({ onSwitch }: { onSwitch: () => void }) {
   const { signIn } = useStore();
   const [err, setErr] = useState<Errors>({}), [busy, setBusy] = useState(false), [forgot, setForgot] = useState(false);
@@ -92,7 +85,7 @@ function SignIn({ onSwitch }: { onSwitch: () => void }) {
 
 function SignUp({ onSwitch }: { onSwitch: () => void }) {
   const { signUp, ready } = useStore();
-  const [err, setErr] = useState<Errors>({}), [busy, setBusy] = useState(false), [role, setRole] = useState<Role>("student");
+  const [err, setErr] = useState<Errors>({}), [busy, setBusy] = useState(false), [role, setRole] = useState<OpenRole>("student");
   const [uni, setUni] = useState({ id: "", name: "" }), [dept, setDept] = useState({ id: "", name: "" }), [pick, setPick] = useState<"university" | "department" | null>(null);
   useEffect(() => {
     if (!ready || !localStorage.getItem("unilab:workspace")) return;

@@ -78,3 +78,5 @@ textarea.input { resize: vertical; } .input::placeholder { color: #87918b; } .in
 .notice { background: var(--warn-bg); color: #6b430d; border-radius: 12px; padding: 14px 16px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+.btn.danger { color: #a3271c; border-color: #e3bdb8; } .btn.danger:hover { background: #fbefed; border-color: #a3271c; }

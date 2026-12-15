@@ -12,7 +12,8 @@ import { Field, HealthBadge, Modal } from "@/components/ui";
 import { Empty, EqCell, Filter, LabSelect, matches, PageHead, SearchBox } from "@/components/parts";
 
 export default function EquipmentPage() {
-  const { data, setRetired } = useStore();
+  const { data, user, setRetired, deleteEquipment } = useStore(), owner = user!.role === "super";
+  const [gone, setGone] = useState<Equipment | null>(null);
   const [lab, setLab] = useState(""), [q, setQ] = useState(""), [show, setShow] = useState<"active" | "retired">("active"), [edit, setEdit] = useState<Equipment | "new" | null>(null), [open, setOpen] = useState<string | null>(null);
   useEffect(() => { if (new URLSearchParams(location.search).has("new")) { setEdit("new"); history.replaceState(null, "", location.pathname); } }, []);
   const base = data!.equipment.filter((e) => (!lab || e.labId === lab) && matches(q, e.name, e.id, e.room)), list = base.filter((e) => !!e.retired === (show === "retired"));
@@ -22,9 +23,10 @@ export default function EquipmentPage() {
       <div className="toolbar"><SearchBox value={q} onChange={setQ} label="Search name, asset ID or room" /><LabSelect value={lab} onChange={setLab} /><Filter value={show} onChange={setShow} options={[["active", "In use", base.filter((e) => !e.retired).length], ["retired", "Retired", base.filter((e) => e.retired).length]]} /></div>
       {list.length ? <div className="panel table-wrap"><table><thead><tr><th>Equipment</th><th>Lab</th><th>Units</th><th>Condition</th><th>Calibrated</th><th>Status</th><th><span className="sr">Actions</span></th></tr></thead>
         <tbody>{list.map((e) => { const s = statsFor(data!, e); return <tr key={e.id}><td><EqCell eq={e} onOpen={() => setOpen(e.id)} /></td><td data-label="Lab">{labOf(e.labId).tab}</td><td data-label="Units" className="num">{s.available} / {s.total}</td><td data-label="Condition">{e.condition}</td><td data-label="Calibrated" className="num">{fmtDate(e.calibratedOn)}</td><td data-label="Status"><HealthBadge s={s} /></td>
-          <td><div className="actions"><button type="button" className="btn small" onClick={() => setEdit(e)}>Edit</button><button type="button" className="btn small" onClick={() => setRetired(e.id, !e.retired)}>{e.retired ? "Restore" : "Retire"}</button></div></td></tr>; })}</tbody></table></div>
+          <td><div className="actions"><button type="button" className="btn small" onClick={() => setEdit(e)}>Edit</button><button type="button" className="btn small" onClick={() => setRetired(e.id, !e.retired)}>{e.retired ? "Restore" : "Retire"}</button>{owner && <button type="button" className="btn small danger" onClick={() => setGone(e)}>Delete</button>}</div></td></tr>; })}</tbody></table></div>
         : <Empty title={show === "retired" ? "Nothing is retired" : "No equipment found"} text={show === "retired" ? "Items you retire are kept here with their history." : "Try another word or lab, or register a new item."} />}
       {edit && <EquipmentForm eq={edit === "new" ? null : edit} lab={(lab as LabId) || null} onClose={() => setEdit(null)} />}
+      {gone && <Modal title={`Delete ${gone.short}?`} onClose={() => setGone(null)}><p className="muted">This removes {gone.name} ({gone.id}) with its loans, damage reports and repair jobs. It can&apos;t be undone. To keep the history, retire it instead.</p><div className="actions"><button type="button" className="btn danger" onClick={() => { deleteEquipment(gone.id); setGone(null); }}>Delete equipment</button><button type="button" className="btn" onClick={() => setGone(null)}>Keep it</button></div></Modal>}
       {open && <EquipmentDrawer id={open} onClose={() => setOpen(null)} />}
     </>
   );

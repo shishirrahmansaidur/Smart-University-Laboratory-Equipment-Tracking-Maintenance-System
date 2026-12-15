@@ -35,3 +35,6 @@
   .auth-pane, .pane-up { padding: 24px; animation: rise .35s var(--ease); } .auth-pane[inert] { display: none; } .auth h1, .auth-h { font-size: 31px; }
   .input { font-size: 16px; }
 }
+
+.auth.creator { display: block; max-width: 460px; min-height: 0; padding: 36px 40px; } .creator .muted { font-size: 14px; }
+@media (max-width: 767px) { .auth.creator { padding: 28px 24px; } }

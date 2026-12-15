@@ -39,3 +39,7 @@
   .table-wrap { background: none; border: 0; padding: 0; overflow: visible; } table, tbody, tr, td { display: block; } thead { display: none; } tr { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; } td { border: 0; padding: 5px 0; } td[data-label] { display: flex; justify-content: space-between; gap: 18px; text-align: right; } td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 13px; text-align: left; } td:first-child { padding-bottom: 9px; } td:last-child:not([data-label]) { padding-top: 10px; } td .actions { justify-content: stretch; } td .actions .btn { flex: 1; min-height: 42px; }
   .bar-row { grid-template-columns: 104px minmax(30px, 1fr) 28px 28px 22px; gap: 9px; font-size: 13px; } .bar-head { font-size: 0; min-height: 0; } .legend { gap: 12px; font-size: 12.5px; } .form-top { grid-template-columns: 84px 1fr; } .form-top .drawer-art { width: 84px; height: 84px; }
 }
+
+.role-pick { min-height: 38px; padding-block: 6px; width: auto; min-width: 136px; }
+.stats.plain > div { padding: 22px 24px; display: grid; gap: 2px; } .stats.plain > div + div { border-left: 1px solid rgba(245, 242, 235, .12); }
+@media (max-width: 767px) { .stats.plain > div { padding: 17px 18px; } .stats.plain > div:nth-child(3) { border-left: 0; } .stats.plain > div:nth-child(n+3) { border-top: 1px solid rgba(245, 242, 235, .12); } }

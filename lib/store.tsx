@@ -2,9 +2,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Condition, Data, Equipment, Job, LabId, Role, Severity, User, Workspace } from "./types";
 import { createSeed, DEMO_PEOPLE, iso } from "./seed";
+import { LABS } from "./labs";
 import { DEFAULT_DEPARTMENT } from "./departments";
 import { DEFAULT_UNIVERSITY, UNIVERSITIES } from "./universities";
-import { canBorrow, canManage, canRepair, canRequestJob } from "./roles";
+import { canBorrow, canManage, canRepair, canRequestJob, isAdmin, ROLES, type OpenRole } from "./roles";
 
 /*
  * Phase 1 keeps everything in the browser. Pages only talk to the functions returned by useStore(),
@@ -21,6 +22,13 @@ function write(s: Storage, key: string, v: unknown) { try { s.setItem(key, JSON.
 async function hash(email: string, password: string) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`unilab|${email.toLowerCase()}|${password}`));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+/** SHA-256 of the creator's setup code. The code has 24 random characters, so the hash can be public. */
+const CREATOR_CODE = "cd29045bdbe34a3c3afb481fe93ac9304d1c3572542a25f5d13c989c7c913316", CREATOR_ID = "SUP-001";
+async function isCreatorCode(code: string) {
+  const raw = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`unilab-creator|${raw}`));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("") === CREATOR_CODE;
 }
 export const savedWorkspace = () => read<Workspace>(localStorage, K.workspace) ?? DEFAULT_WORKSPACE;
 
@@ -40,6 +48,18 @@ export function labTotals(data: Data, labId?: LabId) {
     const s = statsFor(data, e);
     return { total: a.total + s.total, issued: a.issued + s.issued, out: a.out + s.out, available: a.available + s.available };
   }, { total: 0, issued: 0, out: 0, available: 0 });
+}
+
+export interface PlatformRow extends Workspace { units: number; available: number; issued: number; damage: number; jobs: number; people: number }
+/** Every university that has been opened in this browser. */
+export function platformRows(): PlatformRow[] {
+  return Object.keys(localStorage).filter((k) => k.startsWith(K.data)).flatMap((k) => {
+    const d = read<Data>(localStorage, k), universityId = k.slice(K.data.length);
+    if (!d?.equipment) return [];
+    const home = d.people.find((p) => p.role !== "super") ?? d.people[0], t = labTotals(d);
+    return [{ universityId, universityName: UNIVERSITIES.find((u) => u.id === universityId)?.name ?? home?.universityName ?? universityId, departmentId: home?.departmentId ?? DEFAULT_DEPARTMENT.id, departmentName: home?.departmentName ?? DEFAULT_DEPARTMENT.name,
+      units: t.total, available: t.available, issued: t.issued, damage: d.damage.filter((x) => x.status === "open").length, jobs: d.jobs.filter((j) => j.status !== "completed").length, people: d.people.filter((p) => p.role !== "super").length }];
+  }).sort((a, b) => a.universityName.localeCompare(b.universityName));
 }
 
 export interface Toast { id: number; text: string; bad?: boolean }
@@ -68,10 +88,14 @@ function useStoreValue() {
     if (!d?.equipment) d = createSeed(u);
     else {
       // A lab added after these records were saved still gets its starting equipment.
-      const labs = new Set(d.equipment.map((e) => e.labId));
+      // Labs already set up are remembered, so deleted equipment doesn't come back.
+      const labs = new Set(d.labs ?? d.equipment.map((e) => e.labId));
       d.equipment.push(...createSeed(u).equipment.filter((e) => !labs.has(e.labId)));
     }
-    if (!d.people.some((p) => p.idNo === u.idNo)) d.people.push({ ...u, passHash: undefined });
+    d.labs = LABS.map((l) => l.id);
+    const mine = d.people.find((p) => p.idNo === u.idNo);
+    if (!mine) d.people.push({ ...u, passHash: undefined });
+    else if (u.role === "super") Object.assign(mine, { name: u.name, email: u.email });
     write(localStorage, key, d); dataRef.current = d; setData(d);
   }, []);
 
@@ -106,7 +130,7 @@ function useStoreValue() {
     const eqOf = (d: Data, id: string) => d.equipment.find((e) => e.id === id)!;
 
     return {
-      async signUp(f: { name: string; email: string; role: Role; password: string } & Workspace): Promise<Refusal> {
+      async signUp(f: { name: string; email: string; role: OpenRole; password: string } & Workspace): Promise<Refusal> {
         const accounts = read<User[]>(localStorage, K.accounts) ?? [], email = f.email.trim().toLowerCase();
         if (accounts.some((a) => a.email === email)) return "An account with this email already exists. Sign in instead.";
         const prefix = { student: "STU", faculty: "FAC", staff: "LAB", technician: "TEC", admin: "ADM" }[f.role];
@@ -114,6 +138,16 @@ function useStoreValue() {
         const u: User = { ...rest, name: f.name.trim(), email, id: email, idNo: `${prefix}-${2001 + accounts.length}`, active: true, passHash: await hash(email, password) };
         write(localStorage, K.accounts, [...accounts, u]);
         startSession(u, true); toast(`Account created. Your ID is ${u.idNo}.`);
+        return null;
+      },
+      /** Sets up the one Super Admin, or gives that account a new password. Both need the creator's code. */
+      async setUpCreator(f: { name: string; email: string; password: string; code: string }): Promise<{ field: "code" | "email"; text: string } | null> {
+        if (!(await isCreatorCode(f.code))) return { field: "code", text: "That setup code isn't right. Check it and try again." };
+        const accounts = read<User[]>(localStorage, K.accounts) ?? [], email = f.email.trim().toLowerCase();
+        if (accounts.some((a) => a.email === email && a.role !== "super")) return { field: "email", text: "Another account already uses this email. Enter a different one." };
+        const u: User = { ...savedWorkspace(), id: CREATOR_ID, idNo: CREATOR_ID, name: f.name.trim(), email, role: "super", active: true, passHash: await hash(email, f.password) };
+        write(localStorage, K.accounts, [...accounts.filter((a) => a.role !== "super"), u]);
+        startSession(u, true); toast("You're signed in as Super Admin.");
         return null;
       },
       async signIn(login: string, password: string, keep: boolean): Promise<Refusal> {
@@ -125,7 +159,7 @@ function useStoreValue() {
         startSession(u, keep); toast(`Welcome back, ${u.name}.`);
         return null;
       },
-      demo(role: Role) {
+      demo(role: OpenRole) {
         const p = DEMO_PEOPLE[role];
         startSession({ ...savedWorkspace(), ...p, id: p.idNo, role, active: true }, true);
         toast(`You're exploring as ${p.name}.`);
@@ -138,7 +172,7 @@ function useStoreValue() {
         startSession({ ...me, ...ws }, !!localStorage.getItem(K.session));
       },
       resetData() {
-        const me = userRef.current; if (!me || me.role !== "admin") return;
+        const me = userRef.current; if (!me || !isAdmin(me.role)) return;
         localStorage.removeItem(K.data + me.universityId); openWorkspace(me); toast("Sample data restored.");
       },
 
@@ -241,11 +275,51 @@ function useStoreValue() {
       },
       setActive(idNo: string, active: boolean) {
         return change((d, me) => {
-          if (me.role !== "admin") return NO;
+          if (!isAdmin(me.role)) return NO;
           if (idNo === me.idNo) return "You can't suspend your own account.";
-          const p = d.people.find((x) => x.idNo === idNo)!; p.active = active;
+          const p = d.people.find((x) => x.idNo === idNo)!;
+          if (p.role === "super") return "The Super Admin account can't be suspended.";
+          p.active = active;
           log(d, me, `${active ? "restored" : "suspended"} ${p.name}`); return null;
         }, active ? "Account restored." : "Account suspended.");
+      },
+      /** Deleting is for the Super Admin only. Everyone else retires equipment or suspends accounts. */
+      deleteEquipment(equipmentId: string) {
+        return change((d, me) => {
+          if (me.role !== "super") return NO;
+          const e = eqOf(d, equipmentId);
+          if (statsFor(d, e).issued) return "Units are still on loan. Receive them before deleting this item.";
+          const keep = (x: { equipmentId: string }) => x.equipmentId !== equipmentId;
+          d.equipment = d.equipment.filter((x) => x.id !== equipmentId);
+          d.loans = d.loans.filter(keep); d.damage = d.damage.filter(keep); d.jobs = d.jobs.filter(keep);
+          d.activity = d.activity.map((a) => (a.equipmentId === equipmentId ? { ...a, equipmentId: undefined } : a));
+          log(d, me, `deleted ${e.short}`); return null;
+        }, "Equipment deleted.");
+      },
+      deleteAccount(idNo: string) {
+        return change((d, me) => {
+          if (me.role !== "super") return NO;
+          const p = d.people.find((x) => x.idNo === idNo)!;
+          if (p.role === "super") return "The Super Admin account can't be deleted.";
+          if (d.loans.some((l) => l.borrowerId === idNo && l.status === "issued")) return `${p.name} still has equipment on loan. Receive it first.`;
+          d.people = d.people.filter((x) => x.idNo !== idNo);
+          d.loans = d.loans.filter((l) => l.borrowerId !== idNo || l.status !== "requested");
+          const accounts = read<User[]>(localStorage, K.accounts) ?? [];
+          write(localStorage, K.accounts, accounts.filter((a) => a.idNo !== idNo));
+          log(d, me, `deleted the account of ${p.name}`); return null;
+        }, "Account deleted.");
+      },
+      setRole(idNo: string, role: OpenRole) {
+        return change((d, me) => {
+          if (me.role !== "super") return NO;
+          const p = d.people.find((x) => x.idNo === idNo)!;
+          if (p.role === "super") return "The Super Admin role can't be changed.";
+          p.role = role;
+          // The sign-in account keeps its own copy of the role.
+          const accounts = read<User[]>(localStorage, K.accounts) ?? [];
+          write(localStorage, K.accounts, accounts.map((a) => (a.idNo === idNo ? { ...a, role } : a)));
+          log(d, me, `made ${p.name} ${ROLES[role].label}`); return null;
+        }, "Role updated.");
       },
     };
   }, [openWorkspace, startSession, toast]);

@@ -2,14 +2,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeftRight, Boxes, ChevronsUpDown, CircleGauge, FlaskConical, LogOut, Menu, RotateCcw, SearchCheck, TriangleAlert, Users, Wrench, X } from "lucide-react";
+import { ArrowLeftRight, Boxes, Building2, ChevronsUpDown, CircleGauge, FlaskConical, LogOut, Menu, RotateCcw, SearchCheck, TriangleAlert, Users, Wrench, X } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { PAGES, ROLES, type PageId } from "@/lib/roles";
+import { canManage, isAdmin, PAGES, ROLES, type PageId } from "@/lib/roles";
 import { UNIVERSITIES } from "@/lib/universities";
 import { Modal, RequireUser, WorkspaceDialog } from "@/components/ui";
 import "./dash.css";
 
-const ICONS: Record<PageId, typeof Boxes> = { overview: CircleGauge, availability: SearchCheck, equipment: Boxes, issues: ArrowLeftRight, damage: TriangleAlert, maintenance: Wrench, people: Users };
+const ICONS: Record<PageId, typeof Boxes> = { overview: CircleGauge, availability: SearchCheck, equipment: Boxes, issues: ArrowLeftRight, damage: TriangleAlert, maintenance: Wrench, people: Users, platform: Building2 };
 
 export default function DashboardLayout({ children }: { children: ReactNode }) { return <RequireUser><Shell>{children}</Shell></RequireUser>; }
 
@@ -19,7 +19,7 @@ function Shell({ children }: { children: ReactNode }) {
   useEffect(() => setOpen(false), [path]);
   const role = ROLES[user!.role], page = (Object.keys(PAGES) as PageId[]).find((p) => PAGES[p].href === path) ?? "overview";
   const own = data!.loans.filter((l) => l.status === "requested").length, reports = data!.damage.filter((d) => d.status === "open").length, jobs = data!.jobs.filter((j) => j.status === "requested").length;
-  const runs = user!.role === "admin" || user!.role === "staff";
+  const runs = canManage(user!.role);
   const counts: Partial<Record<PageId, number>> = { issues: runs ? own : 0, damage: runs || user!.role === "technician" ? reports : 0, maintenance: user!.role === "technician" || runs ? jobs : 0 };
   const short = UNIVERSITIES.find((u) => u.id === user!.universityId)?.short ?? user!.universityName.split(/\s+/).map((w) => w[0]).join("").slice(0, 4).toUpperCase();
   return (
@@ -33,7 +33,7 @@ function Shell({ children }: { children: ReactNode }) {
           {role.pages.map((p) => { const Icon = ICONS[p]; return <Link key={p} href={PAGES[p].href} className="side-link" aria-current={p === page ? "page" : undefined}><Icon size={18} />{PAGES[p].label}{!!counts[p] && <b aria-label={`${counts[p]} waiting`}>{counts[p]}</b>}</Link>; })}
         </nav>
         <div className="side-foot">
-          {user!.role === "admin" && <button type="button" className="side-link" onClick={() => setReset(true)}><RotateCcw size={16} />Restore sample data</button>}
+          {isAdmin(user!.role) && <button type="button" className="side-link" onClick={() => setReset(true)}><RotateCcw size={16} />Restore sample data</button>}
           <div className="me"><div><strong>{user!.name}</strong><span>{role.label}, {user!.idNo}</span></div><button type="button" className="icon-btn" aria-label="Sign out" title="Sign out" onClick={signOut}><LogOut size={17} /></button></div>
         </div>
       </aside>

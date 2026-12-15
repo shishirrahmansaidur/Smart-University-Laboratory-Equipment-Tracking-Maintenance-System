@@ -83,7 +83,7 @@ const faults: Record<string, [string, Severity]> = {
   "MED-101": ["Display flickers after start-up", "Low"],
 };
 
-export const DEMO_PEOPLE: Record<Role, { name: string; idNo: string; email: string }> = {
+export const DEMO_PEOPLE: Record<Exclude<Role, "super">, { name: string; idNo: string; email: string }> = {
   admin: { name: "Dr. Kamal Hossain", idNo: "ADM-001", email: "admin@demo.unilab" },
   staff: { name: "Rubina Yasmin", idNo: "LAB-014", email: "staff@demo.unilab" },
   technician: { name: "Shafiq Alam", idNo: "TEC-007", email: "technician@demo.unilab" },
@@ -143,7 +143,7 @@ export function createSeed(ws: Workspace): Data {
 
   const person = (name: string, idNo: string, email: string, role: Role): User => ({ ...ws, id: idNo, name, idNo, email, role, active: true });
   const people = [
-    ...(Object.keys(DEMO_PEOPLE) as Role[]).map((r) => person(DEMO_PEOPLE[r].name, DEMO_PEOPLE[r].idNo, DEMO_PEOPLE[r].email, r)),
+    ...(Object.keys(DEMO_PEOPLE) as (keyof typeof DEMO_PEOPLE)[]).map((r) => person(DEMO_PEOPLE[r].name, DEMO_PEOPLE[r].idNo, DEMO_PEOPLE[r].email, r)),
     ...names.slice(1).map((nm, i) => person(nm, `STU-${1002 + i}`, nm.toLowerCase().replace(" ", ".") + "@demo.unilab", "student")),
   ];
   const now = Date.now(), H = 3600e3;
