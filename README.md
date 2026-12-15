@@ -15,7 +15,7 @@ Know what every lab owns, who has it, and what needs repair.
 
 No sign-up needed. Choose a demo role under the sign-in card.
 
-[Download the presentation (PPTX)](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Presentation.pptx) &nbsp;·&nbsp; [Download the report (PDF)](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Report.pdf)
+
 
 <img src="docs/screenshots/labs.png" alt="The lab explorer showing a lab bench with its equipment" width="900">
 
