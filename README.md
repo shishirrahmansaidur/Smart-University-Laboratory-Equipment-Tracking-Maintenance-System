@@ -127,7 +127,7 @@ Every page has a **light and dark mode**. The first visit follows your device, a
 | Presentation | Project report |
 |:---:|:---:|
 | <a href="https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Presentation.pptx"><img src="docs/screenshots/presentation.png" alt="Cover slide of the presentation"></a> | <a href="https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Report.pdf"><img src="docs/screenshots/report.png" alt="Three pages of the project report"></a> |
-| 21 slides with speaker notes | 23 pages: use case, normalization, data dictionary, ER and HIPO diagrams |
+| 22 slides with speaker notes | 23 pages: use case, normalization, data dictionary, ER and HIPO diagrams |
 | **[Download PPTX](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Presentation.pptx)** (7 MB) | **[Download PDF](https://github.com/shishirrahmansaidur/Smart-University-Laboratory-Equipment-Tracking-Maintenance-System/raw/main/docs/UniLab-Tracker-Report.pdf)** (2 MB) |
 
 ## Run it on your computer
