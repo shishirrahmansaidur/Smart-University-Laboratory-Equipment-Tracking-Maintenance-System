@@ -2,7 +2,7 @@
 .auth {
   --rake: -6deg; --blade-x: 50cqw; --sweep: .7s cubic-bezier(.65, 0, .35, 1);
   position: relative; display: grid; grid-template-columns: 1fr 1fr; container-type: inline-size; width: 92%; max-width: 920px; min-height: 620px; border-radius: 24px; overflow: hidden; isolation: isolate;
-  background: var(--cream); border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 28px 70px rgba(0, 0, 0, .55);
+  background: var(--cream); box-shadow: 0 28px 70px rgba(0, 0, 0, .55);
 }
 .auth-tabs { display: none; }
 .auth-pane { min-width: 0; display: grid; align-items: center; padding: 34px 62px 34px 44px; transition: opacity .34s ease .3s, transform var(--sweep), visibility 0s .3s; }
