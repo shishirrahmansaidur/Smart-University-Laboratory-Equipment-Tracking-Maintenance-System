@@ -87,7 +87,7 @@ export const DEMO_PEOPLE: Record<Exclude<Role, "super">, { name: string; idNo: s
   admin: { name: "Dr. Kamal Hossain", idNo: "ADM-001", email: "admin@demo.unilab" },
   staff: { name: "Rubina Yasmin", idNo: "LAB-014", email: "staff@demo.unilab" },
   technician: { name: "Shafiq Alam", idNo: "TEC-007", email: "technician@demo.unilab" },
-  faculty: { name: "Dr. Lamia Karim", idNo: "FAC-022", email: "faculty@demo.unilab" },
+  faculty: { name: "Tanvir Ahmed Fahim", idNo: "FAC-022", email: "faculty@demo.unilab" },
   student: { name: "Nusrat Jahan", idNo: "STU-1001", email: "student@demo.unilab" },
 };
 

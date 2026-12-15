@@ -95,7 +95,7 @@ function useStoreValue() {
     d.labs = LABS.map((l) => l.id);
     const mine = d.people.find((p) => p.idNo === u.idNo);
     if (!mine) d.people.push({ ...u, passHash: undefined });
-    else if (u.role === "super") Object.assign(mine, { name: u.name, email: u.email });
+    else Object.assign(mine, { name: u.name, email: u.email });
     write(localStorage, key, d); dataRef.current = d; setData(d);
   }, []);
 

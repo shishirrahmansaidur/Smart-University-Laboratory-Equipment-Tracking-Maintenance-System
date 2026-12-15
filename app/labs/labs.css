@@ -39,3 +39,7 @@
 .pills button { white-space: pre; }
 @media (max-width: 1560px) { .tab-lab { display: none; } }
 @media (max-width: 1240px) { .pills { gap: 2px; } .pills button { padding-inline: 11px; } }
+
+/* Netlify's free plan pins a badge to the bottom right corner, so the main button sits above it. */
+.cta { bottom: 76px; }
+@media (max-width: 860px) { .cta { bottom: 68px; } .rail { padding-bottom: 136px; } }
